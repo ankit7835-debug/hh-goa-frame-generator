@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HH Goa 2026 — Frame / ID Card Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="base-glow"></div>
+<div class="grid-floor"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="noise"></div>
+
+<header>
+  <div class="brand"><span class="dot"></span>HACKER HOUSE · GOA 2026</div>
+  <div class="tag">TASK #1 — #FrameInGoa</div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Frame / ID Card Generator</div>
+    <h1>Wear your <em>builder ID</em><br>before you land in Goa.</h1>
+    <p class="lede">Upload a photo, get an instantly recognizable HH Goa 2026 frame with your name, stack and a generated builder class. Pull your teammates into one combined frame, post it with <b>#FrameInGoa</b>, and climb the ladder.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" onclick="document.getElementById('generator').scrollIntoView({behavior:'smooth'})">Generate my frame ↓</button>
+      <button class="btn btn-ghost" id="viewLeaderboardBtn">View leaderboard</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statCount">—</b><span>Frames generated</span></div>
+      <div class="stat"><b>1-click</b><span>Download + share</span></div>
+      <div class="stat"><b>Any photo</b><span>No manual cropping</span></div>
+    </div>
+  </div>
+
+  <div class="stage" id="heroStage">
+    <div class="badge3d" id="badge3d">
+      <div class="ring"></div>
+      <div class="palm-chip">🌴</div>
+      <div class="disc">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="16" fill="none" stroke="#EEF5EF" stroke-width="4"/><path d="M20 88 Q50 58 80 88" fill="none" stroke="#EEF5EF" stroke-width="4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="float-card">
+        <div class="bar"></div><div class="bar short"></div>
+        <small>BUILDER ID</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="generator" id="generator">
+  <div class="panel">
+    <h2>Build your card</h2>
+    <div class="sub">Fill this in — your frame updates live on the right.</div>
+
+    <div class="mode-toggle">
+      <button class="active" id="modeSolo">Solo builder</button>
+      <button id="modeTeam">Team frame</button>
+    </div>
+
+    <div id="soloUpload" class="field">
+      <label>Your photo</label>
+      <div class="upload-box">
+        <input type="file" id="photoInput" accept="image/*">
+        <div>📷 Click or drop a photo</div>
+        <div class="hint">Any aspect ratio — auto-cropped into the frame</div>
+      </div>
+    </div>
+
+    <div id="teamUpload" class="field" style="display:none;">
+      <label>Teammates (up to 4)</label>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>Name <span id="teamNameHint" style="display:none;">(comma-separated for team)</span></label>
+      <input type="text" id="nameInput" placeholder="e.g. Aditi Rao">
+    </div>
+    <div class="field">
+      <label>Stack / focus</label>
+      <input type="text" id="stackInput" placeholder="e.g. Solidity, React, AI">
+    </div>
+
+    <div class="preview-actions" style="justify-content:flex-start;margin-top:8px;">
+      <button class="btn btn-primary" id="downloadBtn">Download frame</button>
+      <button class="btn btn-ghost" id="shareBtn">Share on X</button>
+    </div>
+    <div class="status" id="statusMsg" style="text-align:left;margin-top:10px;"></div>
+  </div>
+
+  <div class="panel preview-wrap">
+    <div class="card-stage">
+      <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="builder-class" id="builderClassLabel"></div>
+  </div>
+</section>
+
+<footer>HH GOA 2026 · Generated frames are yours to post — tag #FrameInGoa to get featured in the Radar</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
