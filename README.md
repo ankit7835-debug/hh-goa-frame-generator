@@ -45,7 +45,7 @@ Open the project folder and run `index.html` using a local development server su
 
 Add your deployed Vercel URL here:
 
-`YOUR-LIVE-LINK`
+https://hh-goa-frame-generator-5pf06mgt0-apexcode1.vercel.app?utm_source=chatgpt.com
 
 ## 🎯 Project Purpose
 
